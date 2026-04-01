@@ -1,7 +1,6 @@
 from abc import ABC, abstractmethod
 import datetime
 
-# 🏗 Abstract Base Class
 class BankAccount(ABC):
     def __init__(self, name, balance):
         self.name = name.strip()
@@ -55,8 +54,6 @@ class BankAccount(ABC):
         except Exception as e:
             print("Error saving file:", e)
 
-
-# 🏦 Savings Account
 class SavingsAccount(BankAccount):
     MIN_BALANCE = 500
 
@@ -70,7 +67,6 @@ class SavingsAccount(BankAccount):
             super().withdraw(amount)
 
 
-# 🏢 Current Account
 class CurrentAccount(BankAccount):
     OVERDRAFT_LIMIT = 2000
 
@@ -79,7 +75,6 @@ class CurrentAccount(BankAccount):
 
     def withdraw(self, amount):
         if amount <= self.get_balance() + self.OVERDRAFT_LIMIT:
-            # safer balance update using parent method logic
             new_balance = self.get_balance() - amount
             self._BankAccount__balance = new_balance
             self._add_transaction(f"Withdrawn ₹{amount} (Overdraft)")
@@ -88,7 +83,7 @@ class CurrentAccount(BankAccount):
             print("Overdraft limit exceeded")
 
 
-# 🧪 Menu System
+
 def main():
     print("🏦 Welcome to Bank System")
     accounts = {}
@@ -174,7 +169,5 @@ def main():
         else:
             print("Invalid choice")
 
-
-# ▶ Run
 if __name__ == "__main__":
     main()
